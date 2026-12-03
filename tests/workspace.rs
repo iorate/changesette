@@ -208,6 +208,10 @@ fn qualification_keeps_packages_without_a_name_or_version() {
             ("h", "{ \"name\": \"\", \"version\": \"1.0.0\" }\n"),
             ("i", "{ \"name\": \"pkg-i\", \"version\": 1 }\n"),
             ("j", "[1, 2]\n"),
+            (
+                "k",
+                "{ \"name\": \"pkg-k\", \"version\": \"1.0.0 junk\" }\n",
+            ),
         ] {
             write_file(
                 dir.path(),
@@ -226,6 +230,7 @@ fn qualification_keeps_packages_without_a_name_or_version() {
             ("<unnamed>", "packages/g"),
             ("<unnamed>", "packages/h"),
             ("pkg-i", "packages/i"),
+            ("pkg-k", "packages/k"),
         ];
         if marker == "npm" {
             expected.insert(0, ("<unnamed>", "."));
@@ -234,7 +239,7 @@ fn qualification_keeps_packages_without_a_name_or_version() {
         assert_eq!(versioned_names(&workspace), ["pkg-a", "dup"], "{marker}");
         let manifest = |name: &str| manifest_path(dir.path(), &format!("packages/{name}"));
         let warnings = warning_lines(&output);
-        for name in ["d", "g", "h", "i", "j"] {
+        for name in ["d", "g", "h", "i", "j", "k"] {
             assert!(
                 warnings.iter().any(|line| line.contains(&manifest(name))),
                 "{marker} {name}: {output}"

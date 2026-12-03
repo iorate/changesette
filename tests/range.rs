@@ -98,6 +98,8 @@ fn pins_any_to_a_prerelease_and_keeps_it_otherwise() {
     );
     assert_eq!(patch("*", "1.1.0-beta.0"), Some(explicit("1.1.0-beta.0")));
     assert_eq!(patch("*", "1.0.1"), Some(Update::Implicit));
+    assert_eq!(patch("^x", "1.1.0-beta.0"), Some(explicit("1.1.0-beta.0")));
+    assert_eq!(patch("^x", "1.0.1"), Some(Update::Implicit));
 }
 
 #[test]

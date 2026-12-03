@@ -49,10 +49,10 @@ pub fn parse_spec(
     if workspace_only || spec.contains(':') {
         return Spec::External;
     }
-    if matches!(spec.trim(), "" | "*" | "x" | "X") {
-        return Spec::Any;
-    }
     match Range::parse(spec) {
+        // Compared as a set: node-semver reads `^x`, `~*` and `^1.0.0 || *`
+        // as `*` too.
+        Ok(range) if range == Range::any() => Spec::Any,
         Ok(range) => Spec::Range {
             range,
             workspace: false,

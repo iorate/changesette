@@ -71,9 +71,23 @@ fn edges(workspace: &Workspace, workspace_only: bool) -> Vec<(&str, &str, Depend
 fn parse_spec_classifies_plain_ranges_and_wildcards() {
     assert_eq!(spec("^1.0.0"), plain("^1.0.0"));
     assert_eq!(spec("1.x"), plain("1.x"));
-    for text in ["*", "", " ", "x", "X", " * "] {
+    for text in [
+        "*",
+        "",
+        " ",
+        "x",
+        "X",
+        " * ",
+        "^x",
+        "^*",
+        "~x",
+        "~*",
+        "^1.0.0 || *",
+    ] {
         assert_eq!(spec(text), Spec::Any, "{text:?}");
     }
+    assert_eq!(spec(">=0.0.0"), plain(">=0.0.0"));
+    assert_eq!(spec("1.0.0 - x"), plain(">=1.0.0"));
     assert_eq!(spec("latest"), Spec::External);
     assert_eq!(spec("file:../b"), Spec::External);
 }
