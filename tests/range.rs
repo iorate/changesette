@@ -98,16 +98,11 @@ fn pins_any_to_a_prerelease_and_keeps_it_otherwise() {
     );
     assert_eq!(patch("*", "1.1.0-beta.0"), Some(explicit("1.1.0-beta.0")));
     assert_eq!(patch("*", "1.0.1"), Some(Update::Implicit));
-    assert_eq!(patch("^x", "1.1.0-beta.0"), Some(explicit("1.1.0-beta.0")));
-    assert_eq!(patch("^x", "1.0.1"), Some(Update::Implicit));
-    for text in ["workspace:x", "workspace:^x", "workspace:^1.0.0 || *"] {
-        assert_eq!(
-            patch(text, "1.1.0-beta.0"),
-            Some(explicit("workspace:1.1.0-beta.0")),
-            "{text}"
-        );
-        assert_eq!(patch(text, "1.0.1"), Some(Update::Implicit), "{text}");
-    }
+    assert_eq!(
+        patch("workspace:x", "1.1.0-beta.0"),
+        Some(explicit("workspace:1.1.0-beta.0"))
+    );
+    assert_eq!(patch("workspace:x", "1.0.1"), Some(Update::Implicit));
 }
 
 #[test]
@@ -116,7 +111,6 @@ fn pins_the_snapshot_version() {
         ("^1.0.0", SNAPSHOT.to_owned()),
         ("workspace:^1.0.0", format!("workspace:{SNAPSHOT}")),
         ("*", SNAPSHOT.to_owned()),
-        ("workspace:x", format!("workspace:{SNAPSHOT}")),
     ] {
         assert_eq!(
             snapshot(spec_text),

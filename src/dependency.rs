@@ -50,8 +50,7 @@ pub fn parse_spec(
         return Spec::External;
     }
     match Range::parse(spec) {
-        // Compared as a set: node-semver reads `^x`, `~*` and `^1.0.0 || *`
-        // as `*` too.
+        // Compared as a set, so that `^x`, `~*` and `^1.0.0 || *` are any too.
         Ok(range) if range == Range::any() => Spec::Any,
         Ok(range) => Spec::Range {
             range,
