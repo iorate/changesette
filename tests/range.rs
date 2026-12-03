@@ -98,6 +98,11 @@ fn pins_any_to_a_prerelease_and_keeps_it_otherwise() {
     );
     assert_eq!(patch("*", "1.1.0-beta.0"), Some(explicit("1.1.0-beta.0")));
     assert_eq!(patch("*", "1.0.1"), Some(Update::Implicit));
+    assert_eq!(
+        patch("workspace:x", "1.1.0-beta.0"),
+        Some(explicit("workspace:1.1.0-beta.0"))
+    );
+    assert_eq!(patch("workspace:x", "1.0.1"), Some(Update::Implicit));
 }
 
 #[test]
@@ -144,6 +149,7 @@ fn the_minor_setting_skips_patch_raises_within_the_range() {
             Bump::Patch,
             Some(Update::Implicit),
         ),
+        ("workspace:x", "1.0.1", Bump::Patch, Some(Update::Implicit)),
     ] {
         assert_eq!(
             release(spec_text, new, bump, UpdateInternalDependencies::Minor),

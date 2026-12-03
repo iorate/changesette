@@ -48,9 +48,8 @@ pub struct Prerelease(String);
 impl Prerelease {
     #[must_use]
     pub fn new(text: &str) -> Option<Self> {
-        // `Version::parse` ignores the input past the first byte it cannot read and
-        // folds a leading zero away (`01` becomes `1`), so it cannot validate
-        // a pre-release written by the user.
+        // `Version::parse` folds a leading zero away (`01` becomes `1`), so it
+        // cannot validate a pre-release written by the user.
         let valid = text.split('.').all(|id| {
             !id.is_empty()
                 && id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
