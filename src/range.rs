@@ -33,6 +33,15 @@ pub fn update(
         (Spec::Range { workspace, .. }, Target::Snapshot(new)) => {
             Some(Update::Explicit(with_protocol(*workspace, new.to_string())))
         }
+        // `workspace:x` and the like: any as a set, so treated like `*`
+        // rather than narrowed to `>=new`.
+        (Spec::Range { range, workspace }, Target::Release(new)) if *range == Range::any() => {
+            if new.is_prerelease() {
+                Some(Update::Explicit(with_protocol(*workspace, new.to_string())))
+            } else {
+                (*workspace || min.allows(bump)).then_some(Update::Implicit)
+            }
+        }
         (Spec::Range { range, workspace }, Target::Release(new)) => {
             if range.satisfies(new) && !min.allows(bump) {
                 workspace.then_some(Update::Implicit)
