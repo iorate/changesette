@@ -37,6 +37,13 @@
       "matchStrings": ["(?m)^\\s*tool:\\s*(?<depName>[^@\\s]+)@(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)"],
       "datasourceTemplate": "crate",
       "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Update the Renovate image in the Renovate workflow",
+      "managerFilePatterns": ["/^\\.github/workflows/renovate\\.yml$/"],
+      "matchStrings": ["renovate-image:\\s*(?<depName>[^:\\s]+):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"],
+      "datasourceTemplate": "docker"
     }
   ],
 
@@ -54,6 +61,12 @@
       "groupName": "first-party packages",
       "minimumReleaseAge": null,
       "schedule": null
+    },
+    {
+      "description": "The workflows hold the key of iorate-bot, so I review what changes them",
+      "matchFileNames": [".github/workflows/**", "dist-workspace.toml"],
+      "groupName": "workflows",
+      "automerge": false
     },
     {
       "description": "Treat minor updates of 0.x crates and tools like majors: separate PRs, no automerge",
