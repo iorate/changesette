@@ -137,6 +137,8 @@ jobs:
 
     if: needs.pull-request.outputs.release-version != ''
 
+    environment: publish
+
     runs-on: ubuntu-latest
 
     timeout-minutes: 30
