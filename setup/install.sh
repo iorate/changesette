@@ -48,8 +48,9 @@ if [[ "$archive_ext" == ".tar.xz" ]]; then
   # Tarballs nest the binary under a changesette-$target/ directory.
   tar -xJf "$RUNNER_TEMP/$archive" -C "$tool_dir" --strip-components=1 "changesette-$target/changesette$binary_ext"
 else
-  # The zip places the binary at the archive root.
-  unzip -q "$RUNNER_TEMP/$archive" "changesette$binary_ext" -d "$tool_dir"
+  # The zip places the binary at the archive root. Git Bash's tar cannot read a
+  # zip, and unzip is not always installed. The tar that comes with Windows can.
+  "$(cygpath --sysdir)/tar.exe" -xf "$RUNNER_TEMP/$archive" -C "$tool_dir" "changesette$binary_ext"
 fi
 
 echo "$tool_dir" >> "$GITHUB_PATH"
