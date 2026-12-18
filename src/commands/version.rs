@@ -11,7 +11,7 @@ use crate::{
 pub struct VersionArgs {
     pub snapshot: Option<Option<String>>,
     pub snapshot_prerelease_template: Option<String>,
-    pub allow_no_changesets: bool,
+    pub allow_no_changes: bool,
     pub allow_unreleased_dependencies: bool,
     pub output: Option<PathBuf>,
 }
@@ -36,7 +36,7 @@ pub fn run(workspace: Workspace, config: &Config, args: VersionArgs) -> Result<(
     }
     let in_pre = pre.is_some();
     let exiting = planned.exiting_pre();
-    if planned.changes.is_empty() && !exiting && !args.allow_no_changesets {
+    if planned.changes.is_empty() && !exiting && !args.allow_no_changes {
         bail!("no unreleased changesets found");
     }
 

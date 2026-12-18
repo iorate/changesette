@@ -58,7 +58,7 @@ fn args() -> VersionArgs {
     VersionArgs {
         snapshot: None,
         snapshot_prerelease_template: None,
-        allow_no_changesets: false,
+        allow_no_changes: false,
         allow_unreleased_dependencies: false,
         output: None,
     }
@@ -155,14 +155,14 @@ fn assert_datetime(text: &str) {
 }
 
 #[test]
-fn allow_no_changesets_succeeds_and_writes_an_empty_plan() {
+fn allow_no_changes_succeeds_and_writes_an_empty_plan() {
     let dir = package_dir();
     let before = dir_snapshot(dir.path());
     run_with(
         dir.path(),
         &[],
         VersionArgs {
-            allow_no_changesets: true,
+            allow_no_changes: true,
             ..args()
         },
     )
@@ -174,7 +174,7 @@ fn allow_no_changesets_succeeds_and_writes_an_empty_plan() {
         dir.path(),
         &[],
         VersionArgs {
-            allow_no_changesets: true,
+            allow_no_changes: true,
             output: Some(dir.path().join("plan.json")),
             ..args()
         },
