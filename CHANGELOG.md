@@ -1,5 +1,11 @@
 # changesette
 
+## 7.4.0
+
+### Minor Changes
+
+- Add `--allow-no-changes` to `version` as the new name of `--allow-no-changesets`, as changesets 3.2 does. The old name keeps working.
+
 ## 7.3.1
 
 ### Patch Changes
