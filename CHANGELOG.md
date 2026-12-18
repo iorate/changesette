@@ -1,5 +1,11 @@
 # changesette
 
+## 7.4.1
+
+### Patch Changes
+
+- Fix the setup action failing with `unzip: command not found` on Windows runners whose Git for Windows does not include `unzip`.
+
 ## 7.4.0
 
 ### Minor Changes
