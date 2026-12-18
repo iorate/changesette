@@ -478,6 +478,15 @@ fn version_with_zero_changesets_fails_and_touches_nothing() {
 }
 
 #[test]
+fn version_allow_no_changes_succeeds_under_both_names() {
+    let dir = package_dir();
+    for flag in ["--allow-no-changes", "--allow-no-changesets"] {
+        let output = changesette(dir.path(), &["version", flag]);
+        assert!(output.status.success(), "{flag}: {}", stderr(&output));
+    }
+}
+
+#[test]
 fn version_fails_on_an_invalid_config() {
     let dir = package_dir();
     fs::create_dir(dir.path().join(".changeset")).unwrap();

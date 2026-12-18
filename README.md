@@ -82,7 +82,7 @@ jobs:
 
       - id: version
         run: |
-          plan="$(changesette version --allow-no-changesets --output -)"
+          plan="$(changesette version --allow-no-changes --output -)"
           if release="$(jq -e '[.releases[] | select(.type != "none")][0]' <<< "$plan")"; then
             version="$(jq -re '.newVersion' <<< "$release")"
             echo "title=Release v$version" >> "$GITHUB_OUTPUT"
@@ -158,7 +158,7 @@ jobs:
 
       - id: version
         run: |
-          plan="$(changesette version --allow-no-changesets --output -)"
+          plan="$(changesette version --allow-no-changes --output -)"
           if jq -e 'any(.releases[]; .type != "none")' <<< "$plan" > /dev/null; then
             echo "title=Version packages" >> "$GITHUB_OUTPUT"
             delim="$(openssl rand -hex 16)"
@@ -275,9 +275,9 @@ Creates the `.changeset/` directory with a `README.md` and a `config.json` holdi
 
 Creates a changeset file in `.changeset/`. `--empty` creates a changeset that names no packages; `--open` opens the created changeset in your editor; `--message` (short form `-m`) sets the summary; `--major`, `--minor`, and `--patch` each take a comma-separated list of package names. When run in a terminal, missing inputs are prompted for interactively.
 
-### `changesette version [--ignore <pkgs>] [--snapshot [<tag>]] [--snapshot-prerelease-template <template>] [--allow-no-changesets] [--allow-unreleased-dependencies] [--output <file>]`
+### `changesette version [--ignore <pkgs>] [--snapshot [<tag>]] [--snapshot-prerelease-template <template>] [--allow-no-changes] [--allow-unreleased-dependencies] [--output <file>]`
 
-Applies all pending changesets: bumps each released package's `package.json`, inserts the new section into its `CHANGELOG.md`, and deletes the consumed changesets. With zero changesets, nothing changes and the command fails; `--allow-no-changesets` (short form `-a`) makes it succeed instead. In [pre-release mode](#pre-release-mode), `version` bumps to `-<tag>.<n>` prereleases.
+Applies all pending changesets: bumps each released package's `package.json`, inserts the new section into its `CHANGELOG.md`, and deletes the consumed changesets. With zero changesets, nothing changes and the command fails; `--allow-no-changes` (short form `-a`) makes it succeed instead. In [pre-release mode](#pre-release-mode), `version` bumps to `-<tag>.<n>` prereleases.
 
 `--ignore` skips packages by exact name for this run.
 

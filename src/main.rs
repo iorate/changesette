@@ -72,8 +72,8 @@ enum Command {
         )]
         snapshot_prerelease_template: Option<String>,
         /// Succeed even when there are no unreleased changesets
-        #[arg(short, long)]
-        allow_no_changesets: bool,
+        #[arg(short, long, alias = "allow-no-changesets")]
+        allow_no_changes: bool,
         /// Succeed even when a released package depends on a skipped package with unreleased changes
         #[arg(long)]
         allow_unreleased_dependencies: bool,
@@ -189,7 +189,7 @@ fn run(cli: Cli) -> anyhow::Result<()> {
         Command::Version {
             snapshot,
             snapshot_prerelease_template,
-            allow_no_changesets,
+            allow_no_changes,
             allow_unreleased_dependencies,
             output,
             ..
@@ -199,7 +199,7 @@ fn run(cli: Cli) -> anyhow::Result<()> {
             commands::version::VersionArgs {
                 snapshot,
                 snapshot_prerelease_template,
-                allow_no_changesets,
+                allow_no_changes,
                 allow_unreleased_dependencies,
                 output,
             },
