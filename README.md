@@ -18,18 +18,6 @@ GitHub Actions (verifies the build provenance of the downloaded archive; GitHub-
 uses: iorate/changesette/setup@v7
 ```
 
-Shell script (macOS / Linux):
-
-```sh
-curl --proto '=https' --tlsv1.2 -LsSf https://github.com/iorate/changesette/releases/latest/download/changesette-installer.sh | sh
-```
-
-PowerShell (Windows):
-
-```powershell
-powershell -ExecutionPolicy Bypass -c "irm https://github.com/iorate/changesette/releases/latest/download/changesette-installer.ps1 | iex"
-```
-
 Homebrew:
 
 ```sh

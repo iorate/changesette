@@ -125,7 +125,7 @@ jobs:
         if: steps.pr.outputs.pull-request-number == ''
         run: |
           v="$(jq -re .version package.json)"
-          if [[ -z "$(git ls-remote origin "refs/tags/changesette-v$v")" ]]; then
+          if [[ -z "$(git ls-remote origin "refs/tags/v$v")" ]]; then
             echo "version=$v" >> "$GITHUB_OUTPUT"
           fi
 
@@ -197,9 +197,9 @@ jobs:
 
       - name: Push release tag
         run: |
-          git tag "changesette-v$VERSION"
+          git tag "v$VERSION"
           git -c credential.helper='!gh auth git-credential' \
-            push origin "changesette-v$VERSION"
+            push origin "v$VERSION"
         env:
           GH_TOKEN: ${{ steps.generate-token.outputs.token }}
           VERSION: ${{ needs.pull-request.outputs.release-version }}
