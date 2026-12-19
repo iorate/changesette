@@ -1,5 +1,17 @@
 # changesette
 
+## 7.5.0
+
+### Minor Changes
+
+- Remove the shell and PowerShell installers and the checksum files from the releases. The release archives are now named `changesette-v<version>-<target>.tar.gz` (`.zip` on Windows) with the binary at the root of the archive, their attestations are signed by `.github/workflows/release.yml`, and releases are tagged `v<version>` only.
+
+- The npm package `@iorate/changesette` now gets the binary from an optional dependency for the platform (`@iorate/changesette-<os>-<arch>`) instead of downloading it from the GitHub release when it is installed. It no longer has an install script, so it also works where package managers do not run them.
+
+### Patch Changes
+
+- The Linux binaries now run on glibc 2.28 and later.
+
 ## 7.4.1
 
 ### Patch Changes
