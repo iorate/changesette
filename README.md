@@ -24,6 +24,13 @@ Homebrew:
 brew install iorate/tap/changesette
 ```
 
+Scoop:
+
+```sh
+scoop bucket add iorate https://github.com/iorate/scoop-bucket
+scoop install iorate/changesette
+```
+
 npm:
 
 ```sh
