@@ -9,15 +9,6 @@ license = "MIT"
 keywords = ["changeset", "changelog", "versioning", "release", "semver"]
 categories = ["command-line-utilities", "development-tools"]
 
-[package.metadata.binstall]
-pkg-url = "{ repo }/releases/download/v{ version }/{ name }-v{ version }-{ target }.tar.gz"
-pkg-fmt = "tgz"
-bin-dir = "{ bin }{ binary-ext }"
-
-[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
-pkg-url = "{ repo }/releases/download/v{ version }/{ name }-v{ version }-{ target }.zip"
-pkg-fmt = "zip"
-
 [dependencies]
 anyhow = "1.0.104"
 clap = { version = "4.6.4", features = ["derive", "env"] }
