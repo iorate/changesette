@@ -1,5 +1,11 @@
 # changesette
 
+## 7.5.1
+
+### Patch Changes
+
+- changesette can now be installed with Scoop from the bucket `iorate/scoop-bucket`.
+
 ## 7.5.0
 
 ### Minor Changes
