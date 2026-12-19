@@ -1,0 +1,13 @@
+{
+    "version": "@VERSION@",
+    "description": "A version and changelog manager using the changesets file format",
+    "homepage": "https://github.com/iorate/changesette",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/iorate/changesette/releases/download/v@VERSION@/changesette-v@VERSION@-x86_64-pc-windows-msvc.zip",
+            "hash": "@WINDOWS_X64_SHA256@"
+        }
+    },
+    "bin": "changesette.exe"
+}
