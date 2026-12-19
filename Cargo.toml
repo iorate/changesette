@@ -38,6 +38,9 @@ missing_errors_doc = "allow"
 missing_panics_doc = "allow"
 similar_names = "allow"
 
+[profile.release]
+lto = "thin"
+
 # The profile that 'dist' will build with
 [profile.dist]
 inherits = "release"

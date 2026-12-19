@@ -1,0 +1,50 @@
+#!/usr/bin/env node
+"use strict";
+
+const { spawnSync } = require("node:child_process");
+const { constants } = require("node:os");
+
+const packages = {
+  darwin: {
+    arm64: "@iorate/changesette-darwin-arm64/changesette",
+    x64: "@iorate/changesette-darwin-x64/changesette",
+  },
+  linux: {
+    arm64: "@iorate/changesette-linux-arm64/changesette",
+    x64: "@iorate/changesette-linux-x64/changesette",
+  },
+  win32: {
+    x64: "@iorate/changesette-win32-x64/changesette.exe",
+  },
+};
+
+const binPath = packages[process.platform]?.[process.arch];
+if (binPath === undefined) {
+  console.error(`changesette: unsupported platform: ${process.platform}-${process.arch}`);
+  process.exit(1);
+}
+
+let bin;
+try {
+  bin = require.resolve(binPath);
+} catch {
+  const pkg = binPath.slice(0, binPath.lastIndexOf("/"));
+  console.error(
+    `changesette: ${pkg} is not installed. Either this system is not supported (musl Linux), ` +
+      "or optional dependencies were omitted (--omit=optional, --no-optional).",
+  );
+  process.exit(1);
+}
+
+const result = spawnSync(bin, process.argv.slice(2), { stdio: "inherit" });
+if (result.error) {
+  throw result.error;
+}
+// The status is null when the binary was killed by a signal, and exiting with
+// it would report success.
+if (result.signal) {
+  const number = constants.signals[result.signal];
+  process.exitCode = number === undefined ? 1 : 128 + number;
+} else {
+  process.exitCode = result.status;
+}
