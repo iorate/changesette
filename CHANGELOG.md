@@ -1,5 +1,11 @@
 # changesette
 
+## 7.5.3
+
+### Patch Changes
+
+- The setup action now also verifies that the archive was attested by a release run on the `main` branch.
+
 ## 7.5.2
 
 ### Patch Changes
