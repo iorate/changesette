@@ -21,20 +21,11 @@ case "$RUNNER_OS-$RUNNER_ARCH" in
     ;;
 esac
 
-# Check tool cache
-tool_dir="$RUNNER_TOOL_CACHE/changesette/$version/$RUNNER_ARCH"
-if [[ -f "$tool_dir/changesette$binary_ext" ]]; then
-  echo "changesette $version is already cached"
-  echo "$tool_dir" >> "$GITHUB_PATH"
-  echo "version=$version" >> "$GITHUB_OUTPUT"
-  exit 0
-fi
-
 # Download archive
 archive="changesette-v$version-$target$archive_ext"
 base_url="https://github.com/iorate/changesette/releases/download/v$version"
 echo "Downloading $base_url/$archive"
-curl -fsSL "$base_url/$archive" -o "$RUNNER_TEMP/$archive"
+curl -fsSL --retry 5 --retry-connrefused "$base_url/$archive" -o "$RUNNER_TEMP/$archive"
 
 # Verify build provenance
 gh attestation verify "$RUNNER_TEMP/$archive" \
@@ -42,16 +33,18 @@ gh attestation verify "$RUNNER_TEMP/$archive" \
   --signer-workflow iorate/changesette/.github/workflows/release.yml
 echo "Verified the build provenance of $archive"
 
-# Extract binary into tool cache
-mkdir -p "$tool_dir"
+# Extract binary. One that is already there is not reused: it would run without
+# being verified.
+bin_dir="$RUNNER_TEMP/changesette"
+mkdir -p "$bin_dir"
 if [[ "$archive_ext" == ".tar.gz" ]]; then
-  tar -xzf "$RUNNER_TEMP/$archive" -C "$tool_dir" "changesette$binary_ext"
+  tar -xzf "$RUNNER_TEMP/$archive" -C "$bin_dir" "changesette$binary_ext"
 else
   # Git Bash's tar cannot read a zip, and unzip is not always installed. The
   # tar that comes with Windows can.
-  "$(cygpath --sysdir)/tar.exe" -xf "$RUNNER_TEMP/$archive" -C "$tool_dir" "changesette$binary_ext"
+  "$(cygpath --sysdir)/tar.exe" -xf "$RUNNER_TEMP/$archive" -C "$bin_dir" "changesette$binary_ext"
 fi
 
-echo "$tool_dir" >> "$GITHUB_PATH"
+echo "$bin_dir" >> "$GITHUB_PATH"
 echo "version=$version" >> "$GITHUB_OUTPUT"
 echo "Installed changesette $version"

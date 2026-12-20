@@ -44,6 +44,3 @@ jobs:
 
       - name: Run the installed binary
         run: changesette --version
-
-      - name: Re-run to exercise cache hit
-        uses: ./setup
