@@ -447,10 +447,18 @@ jobs:
           GH_TOKEN: ${{ steps.generate-token.outputs.token }}
           VERSION: ${{ needs.version.outputs.version }}
 
+  # Only a release can show whether the setup action of this version finds its
+  # archive. A failure that running this again does not repair publishes
+  # nothing: the major tag stays on the release before.
+  setup:
+    needs: release
+
+    uses: $/.github/workflows/setup.yml
+
   major-tag:
     needs:
       - version
-      - release
+      - setup
 
     environment:
       name: bot

@@ -101,55 +101,11 @@ jobs:
         with:
           online: true
 
-  setup:
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - ubuntu-24.04      # x86_64-unknown-linux-gnu
-          - ubuntu-24.04-arm  # aarch64-unknown-linux-gnu
-          - macos-26-intel    # x86_64-apple-darwin
-          - macos-26          # aarch64-apple-darwin
-          - windows-2025      # x86_64-pc-windows-msvc
-
-    runs-on: ${{ matrix.os }}
-
-    timeout-minutes: 30
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      # The action downloads the version in package.json from its release. From
-      # a release pull request until the release is out, there is none yet.
-      - name: Check whether the version is released
-        id: released
-        run: |
-          version="$(jq -re .version package.json)"
-          if [[ -n "$(git ls-remote origin "refs/tags/v$version")" ]]; then
-            echo "released=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Install changesette
-        if: steps.released.outputs.released == 'true'
-        uses: ./setup
-
-      - name: Run the installed binary
-        if: steps.released.outputs.released == 'true'
-        run: changesette --version
-
-      - name: Re-run to exercise cache hit
-        if: steps.released.outputs.released == 'true'
-        uses: ./setup
-
   ci:
     needs:
       - check
       - msrv
       - scripts
-      - setup
       - workflows
 
     if: always()
