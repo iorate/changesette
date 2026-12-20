@@ -120,86 +120,31 @@ jobs:
           delete-branch: true
           sign-commits: true
 
-      - name: Determine the version to release
-        id: release
+      - name: Check whether the version is released
+        id: released
         if: steps.pr.outputs.pull-request-number == ''
         run: |
-          v="$(jq -re .version package.json)"
-          if [[ -z "$(git ls-remote origin "refs/tags/v$v")" ]]; then
-            echo "version=$v" >> "$GITHUB_OUTPUT"
+          version="$(jq -re .version package.json)"
+          tags="$(git ls-remote origin "refs/tags/v$version")"
+          if [[ -z "$tags" ]]; then
+            echo "unreleased=true" >> "$GITHUB_OUTPUT"
           fi
 
     outputs:
-      release-version: ${{ steps.release.outputs.version }}
+      unreleased: ${{ steps.released.outputs.unreleased }}
 
-  publish:
+  # crates.io and npm match their trusted publishers against this workflow,
+  # the caller, and not against release.yml.
+  release:
     needs: pull-request
 
-    if: needs.pull-request.outputs.release-version != ''
+    if: needs.pull-request.outputs.unreleased == 'true'
 
-    environment: publish
-
-    runs-on: ubuntu-latest
-
-    timeout-minutes: 30
+    uses: $/.github/workflows/release.yml
 
     permissions:
-      id-token: write # crates.io Trusted Publishing (OIDC)
+      id-token: write
+      attestations: write
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Authenticate with crates.io
-        id: auth
-        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
-
-      - name: Publish to crates.io
-        run: |
-          if curl -fsS https://index.crates.io/ch/an/changesette \
-              | jq -e --arg v "$VERSION" 'select(.vers == $v)' >/dev/null; then
-            echo "changesette $VERSION already on crates.io; skipping publish" >&2
-          else
-            cargo publish
-          fi
-        env:
-          VERSION: ${{ needs.pull-request.outputs.release-version }}
-          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
-
-  tag:
-    needs:
-      - pull-request
-      - publish
-
-    environment:
-      name: bot
-      deployment: false
-
-    runs-on: ubuntu-latest
-
-    timeout-minutes: 30
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Generate token
-        id: generate-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ vars.BOT_CLIENT_ID }}
-          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
-          permission-contents: write
-
-      - name: Push release tag
-        run: |
-          git tag "v$VERSION"
-          git -c credential.helper='!gh auth git-credential' \
-            push origin "v$VERSION"
-        env:
-          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
-          VERSION: ${{ needs.pull-request.outputs.release-version }}
+    secrets:
+      BOT_PRIVATE_KEY: ${{ secrets.BOT_PRIVATE_KEY }}
