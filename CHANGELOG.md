@@ -1,5 +1,13 @@
 # changesette
 
+## 7.5.4
+
+### Patch Changes
+
+- The Linux binaries now require `libgcc_s.so.1` at run time, which mainstream distributions install by default.
+
+- The macOS binaries are now stripped of symbols, which makes them smaller.
+
 ## 7.5.3
 
 ### Patch Changes

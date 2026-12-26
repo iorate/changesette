@@ -110,7 +110,7 @@ dependencies = [
 
 [[package]]
 name = "changesette"
-version = "7.5.3"
+version = "7.5.4"
 dependencies = [
  "anyhow",
  "clap",
