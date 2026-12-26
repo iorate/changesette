@@ -40,3 +40,4 @@ similar_names = "allow"
 
 [profile.release]
 lto = "thin"
+strip = true
