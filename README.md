@@ -43,8 +43,6 @@ Cargo (requires Rust 1.88+):
 cargo install changesette
 ```
 
-The prebuilt Linux binaries require glibc 2.28 or later and `libgcc_s.so.1`. Most distributions install both by default, but some minimal container images lack `libgcc_s.so.1`.
-
 ## Example workflows
 
 ### Single package (npm)
