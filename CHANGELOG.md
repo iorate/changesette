@@ -1,5 +1,11 @@
 # changesette
 
+## 7.5.5
+
+### Patch Changes
+
+- Fix `changesette version` failing to update `package.json` files that start with a UTF-8 BOM.
+
 ## 7.5.4
 
 ### Patch Changes
