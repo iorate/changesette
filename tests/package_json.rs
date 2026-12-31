@@ -49,6 +49,14 @@ fn rewrites_a_tab_indented_file() {
 }
 
 #[test]
+fn preserves_a_leading_bom_when_rewriting_the_version() {
+    assert_eq!(
+        rewrite("bom"),
+        "\u{feff}{\"name\":\"ublacklist\",\"version\":\"10.1.0\"}\n"
+    );
+}
+
+#[test]
 fn leaves_nested_version_keys_untouched() {
     assert_eq!(
         rewrite("scripts-version-key"),
